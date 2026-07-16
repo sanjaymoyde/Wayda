@@ -1,0 +1,4 @@
+server/.env
+server/.lh/
+server/node_modules/
+client/node_modules/

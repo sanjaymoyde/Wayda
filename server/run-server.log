@@ -1,0 +1,8 @@
+
+> wayda@1.0.0 start
+> node app.mjs
+
+[dotenv@17.2.3] injecting env (6) from .env -- tip: ⚙️  specify custom .env file path with { path: '/custom/path/.env' }
+Server running on port 5000
+
+c:\Users\SANJAY MOYDE\OneDrive\Desktop\tailux\js\Waydacode\server>

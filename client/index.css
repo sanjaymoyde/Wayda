@@ -1,0 +1,110 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Fallback until JS sets an exact viewport pixel height. */
+  --app-vh: 100vh;
+}
+
+@media (min-width: 768px) {
+  .product-hero {
+    height: auto !important;
+    min-height: 100vh;
+  }
+}
+
+/* prevent rubber-band overscroll from altering scroll position on iOS/Android */
+html {
+  overscroll-behavior-y: none;
+  height: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  overscroll-behavior-y: none;
+  height: 100%;
+  position: relative;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #c4cd50;
+  transition: background-color 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@supports (height: 100svh) {
+  :root {
+    --app-vh: 100svh;
+  }
+}
+
+html {
+  position: relative;
+  -webkit-overflow-scrolling: touch;
+  transition: background-color 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+#root {
+  min-height: var(--app-vh, 100vh);
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+img,
+video,
+canvas,
+svg {
+  max-width: 100%;
+}
+
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  overflow-wrap: break-word;
+}
+
+/* Hide scrollbar globally for clean aesthetics but allow scroll */
+* {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE and Edge */
+}
+
+*::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
+}
+
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Filter to turn White to Brand Lime (#c4cd50) */
+.filter-brand-lime {
+  filter: brightness(0) invert(86%) sepia(19%) saturate(836%) hue-rotate(29deg) brightness(91%) contrast(87%);
+}
+
+/* Filter to turn White to Brand Mesa (#E89C6C) */
+.filter-brand-mesa {
+  filter: brightness(0) saturate(100%) invert(71%) sepia(45%) saturate(708%) hue-rotate(324deg) brightness(94%) contrast(86%);
+}
+
+/* Filter to turn White to Brand Crest (#5D9BCE) */
+.filter-brand-crest {
+  filter: brightness(0) saturate(100%) invert(68%) sepia(11%) saturate(1818%) hue-rotate(178deg) brightness(89%) contrast(84%);
+}
+
+
+
+.fading-grid-mask {
+  mask-image: linear-gradient(to bottom, transparent, black 10%, black 90%, transparent),
+    linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  mask-composite: intersect;
+}
